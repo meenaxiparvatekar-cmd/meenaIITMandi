@@ -1,0 +1,18 @@
+# Python & Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local environment & secrets
+.env
+.env.local
+
+# Vector DB & user-uploaded runtime data
+chroma_db/
+data/uploads/
+data/custom_catalog.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db

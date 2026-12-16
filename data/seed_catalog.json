@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "eyebrow": "INDEX 2026 · MULTI-BRAND COSMETIC REGISTER",
+    "live_offers_label": "38 LIVE OFFERS",
+    "headline": "Every cosmetic house, active offer, and live delivery in one register.",
+    "subheadline": "Compare verified promo codes across 142 prestige and indie brands while tracking your in-transit parcels and querying your knowledge base with cited AI.",
+    "featured_code": "HOLIDAY25",
+    "featured_description": "25% off orders over $100 across 18 participating houses",
+    "banner_image": "https://lh3.googleusercontent.com/aida/ALJJyrDr3VnqCILU0E_XVPQyNzHimeprXjDcknINyRpU52wMNFt7ehL0PQWyIL_dNEHpKD7NDulBQxf3e0XGnSPqIaLhgf6SjLu6owNrVj5qu3Pw1sGrrJiin1_zi_P6C2K0m5AwNHnKiW4yGfWYZPJr1acAKFXKS9yMl5bneuYDuXR1kVxhTWMsLCkShcBT250ORpAZpHHwEUVJ7swl4cOoG_kYK--AtGxLkI6MHgkyLZZS3m7DhyKJZwrOV-slyn7HzU-LZgk"
+  },
+  "products": [
+    {
+      "id": "prod-01",
+      "index": "01",
+      "brand": "Glossier",
+      "name": "Futuredew Oil Serum",
+      "category": "skincare",
+      "category_label": "Skincare",
+      "offer_type": "discount",
+      "offer_badge": "-20% CODE",
+      "promo_code": "GLOW20",
+      "offer_summary": "20% off orders $50+",
+      "price": 24.00,
+      "original_price": 30.00,
+      "delivery_speed": "2day",
+      "delivery_label": "2-DAY SHIP",
+      "courier_window": "2-DAY EXPRESS · FREE",
+      "image": "/static/assets/glossier-futuredew.png",
+      "notes": "Oil-serum hybrid delivering dewy skin finish for up to 12 hours. Key botanicals include jojoba, grapeseed, evening primrose, and rosehip oils plus light-reflecting minerals. Code GLOW20 gives 20% off orders $50+ with free 2-day express shipping."
+    },
+    {
+      "id": "prod-02",
+      "index": "02",
+      "brand": "Rare Beauty",
+      "name": "Soft Pinch Liquid Blush",
+      "category": "color",
+      "category_label": "Color Cosmetics",
+      "offer_type": "gift",
+      "offer_badge": "FREE GIFT",
+      "promo_code": "PINCHGIFT",
+      "offer_summary": "Free mini blush on $45+",
+      "price": 23.00,
+      "original_price": null,
+      "delivery_speed": "sameday",
+      "delivery_label": "SAME-DAY",
+      "courier_window": "SAME-DAY · DHL COURIER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrAYAa436WcbCiq8uRZRCRUQIIdHjHqlOqnyzEIOj55xSAGityxHXVRgUP8L8YjYMeuHqEC8Wb6vGCtGcFLkU8fzQ00Sz7UwZjr_yEB08Tft6hjxoPlf3qlpC3j5AYU3bug_Bha6BJ1tIxr106UlY2EqkafFCgrJlJURqg05v7Z5o3eTlSNcVon4D4dEbAhQfi2vvNAwEyLnWDsCpARWpGgwTrXF0WtOp7lL-72PcRxpUMOtJhNLFk4UERk5xCSM4H8",
+      "notes": "Weightless, long-lasting liquid blush infused with lotus, gardenia, and white water lily botanical blend. Code PINCHGIFT unlocks a free mini Soft Pinch blush on orders $45+ with same-day DHL courier dispatch."
+    },
+    {
+      "id": "prod-03",
+      "index": "03",
+      "brand": "Aesop",
+      "name": "Resurrection Hand Balm",
+      "category": "body",
+      "category_label": "Body & Hand",
+      "offer_type": "gift",
+      "offer_badge": "TRAVEL GIFT",
+      "promo_code": "BALM90",
+      "offer_summary": "Travel balm gift on $90+",
+      "price": 33.00,
+      "original_price": null,
+      "delivery_speed": "2day",
+      "delivery_label": "2-DAY SHIP",
+      "courier_window": "2-DAY EXPRESS · UPS",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrBTmp1ASS6Ki-k5WSx4vu65n294NQ2gc9_staeUBiPBPmm_ooQObawNgwgaCgH0ZGFy32eo-lMsHVHnmTWHfZ59MxoQMoO2UzpU7hE4sP8V-6jCmt85z_fCEDchIH9vnW-kiu8tu-LfO0bo-ws_S817ycXydgFUjz5bUI3imGYprBQdI30SisRpYVKs2KaKyGX6LmY0jMEXwvMl0gnO0WtgUnMv-VdhfV5QRQS-SdNLiKw5iqVtYxuCUX2C3sE",
+      "notes": "Aromatic rich emollient balm with mandarin rind, rosemary leaf, and cedar atlas for dry hands and cuticles. Code BALM90 includes a travel-size hand balm gift on orders $90+, delivered via 2-day UPS Express."
+    },
+    {
+      "id": "prod-04",
+      "index": "04",
+      "brand": "La Roche-Posay",
+      "name": "Toleriane Gel Cleanser",
+      "category": "skincare",
+      "category_label": "Skincare",
+      "offer_type": "discount",
+      "offer_badge": "-15% DERM",
+      "promo_code": "DERM15",
+      "offer_summary": "15% off derm-grade cleansers",
+      "price": 15.30,
+      "original_price": 18.00,
+      "delivery_speed": "sameday",
+      "delivery_label": "SAME-DAY",
+      "courier_window": "SAME-DAY · LOCAL COURIER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCOy6LExpazm6CunvvuEOxFLBCcGt2HcdLKkNAUlJyxCYo-pbdNt0V9SPDVOaaRaULoywgHJdOUy-JYMeEjNHw6_RWbpxAElC-nwmeUZEZPTOkpRzf5dX1YTkuGa1uwH8LsqsiC-FTL1qWpi0pGNYLxFZgxIr871DLL3wR2KQ6Q65paPE-cDCuCu5WaWjLYzyuf5Vj7gbXOWD-uGphfxIQy-O_ukQgK18O9_Y_Khq8VuFP-8DC2veGgN5O_afgLbxu0",
+      "notes": "Soap-free, fragrance-free foaming hydrating cleanser formulated with prebiotic thermal water, ceramide-3, and niacinamide for sensitive skin. Code DERM15 takes 15% off ($15.30 from $18.00) with same-day local courier delivery."
+    },
+    {
+      "id": "prod-05",
+      "index": "05",
+      "brand": "Fenty Beauty",
+      "name": "Gloss Bomb Luminizer",
+      "category": "color",
+      "category_label": "Color Cosmetics",
+      "offer_type": "discount",
+      "offer_badge": "-15% CODE",
+      "promo_code": "FENTY15",
+      "offer_summary": "15% off lip luminizers",
+      "price": 17.85,
+      "original_price": 21.00,
+      "delivery_speed": "2day",
+      "delivery_label": "2-DAY SHIP",
+      "courier_window": "2-DAY EXPRESS · STANDARD",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCLFEAI5cTISW3TeJI2NRPa9g-XJgX5n446BywOseNgPj4Rqf__T25FObzO1R1FDwx7p9DZ4CmtuuqECsOzmMruqXo6lPdiQf5_tBpWCCeHjDEwo5B_t9EHwzbDroc9uCfy9Ln_Oda3fTm29I8caKmzQQq_Gs7bw_ssGwPl4A_pO_ABhIXZuiXQyWWTXoRZQkxzGt8uKmUdZCVI9jZf0Av2AejmR-aaiuzk0XFrml2rlVDhMtdrStuwKY04WlM",
+      "notes": "Universal high-shine lip luminizer enriched with conditioning shea butter and peach-vanilla scent. Code FENTY15 applies 15% off ($17.85 from $21.00) with 2-day express shipping."
+    },
+    {
+      "id": "prod-06",
+      "index": "06",
+      "brand": "Charlotte Tilbury",
+      "name": "Airbrush Finish Powder",
+      "category": "color",
+      "category_label": "Color Cosmetics",
+      "offer_type": "bundle",
+      "offer_badge": "SET -25%",
+      "promo_code": "CTBUN25",
+      "offer_summary": "25% off complexion sets",
+      "price": 36.00,
+      "original_price": 48.00,
+      "delivery_speed": "2day",
+      "delivery_label": "2-DAY SHIP",
+      "courier_window": "2-DAY EXPRESS · FEDEX",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrC2ULhl9S5R2NxQoJpBEXcLf1hdNreLYYVIHZMt83ejy1Qn2SPDC4X0deB9N8wZJSyfmNWr7YfbpnNpMqw85oZvu_vBrHB8SebJhu0uh9yQjQN7kqJvyM2cTZ2WVQjP3KbRYzQqrHd3ZUO1R4lzucNa_lGNWHfI2dJU5Qft2DrJQ8fYm5a2rjreY5Lt1NCHiwmW1EVrl_4JkcgWzuhXRHDDnFH2gGKyX1eMRRdbszTMsupRbd-zlT6dD5VRKENzl7nB",
+      "notes": "Micro-fine setting powder containing rose wax and almond oil to blur pores without caking. Code CTBUN25 saves 25% on complexion sets ($36.00 from $48.00) with 2-day FedEx Express delivery."
+    },
+    {
+      "id": "prod-07",
+      "index": "07",
+      "brand": "Summer Fridays",
+      "name": "Lip Butter Balm Vanilla",
+      "category": "skincare",
+      "category_label": "Skincare",
+      "offer_type": "bundle",
+      "offer_badge": "DUO BUNDLE",
+      "promo_code": "SUMMERDUO",
+      "offer_summary": "Duo bundle pricing on lip balms",
+      "price": 24.00,
+      "original_price": null,
+      "delivery_speed": "sameday",
+      "delivery_label": "SAME-DAY",
+      "courier_window": "SAME-DAY · LOCAL COURIER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCWFWrpxt7dJ9pBR3HbbRhtYuh6wOgDxtATIMW5GOT7BSADXQvBC8dSOUErAuMbSuVySEL_Z7P9Q2lH_LONexp8FR4RpkgeXdGuQzd93dclWyBKLRQXL3dY1Rx2rM85GKPzNXn2_o8ZJM8UerjGlcs6vlN-D0rAIHaJJaR-Ungb6cY63exU4Vdf9SfJyZK0Ev5DILyHqGtx7SutWaz8mIURrW9ZSYNnzoAJXZj-V4O49gd5ViyNn_4i_rb-5-M",
+      "notes": "Vegan lip mask and balm formulated with shea and murumuru seed butters plus vegan waxes for intense overnight hydration. Code SUMMERDUO unlocks duo bundle pricing with same-day delivery."
+    },
+    {
+      "id": "prod-08",
+      "index": "08",
+      "brand": "Sol de Janeiro",
+      "name": "Bum Bum Body Cream",
+      "category": "body",
+      "category_label": "Body & Hand",
+      "offer_type": "discount",
+      "offer_badge": "-20% CODE",
+      "promo_code": "SOL20",
+      "offer_summary": "20% off body care favorites",
+      "price": 38.40,
+      "original_price": 48.00,
+      "delivery_speed": "2day",
+      "delivery_label": "2-DAY SHIP",
+      "courier_window": "2-DAY EXPRESS · STANDARD",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrB_XNQsoz7-JOcNm-O7Mo_-mVhYnTvfwfz88VVDHU5r9B2euaggD3O_jPadUY3RFdfqsTIoXGXLdipPSQxXV-kYuf6_JQJULt1byEWShCKVW7t_IEi4IsHWDBvVj-65VVv5sd7xd11PqPyNNnfpL8HBl56Bk7RSlATDH6g4MwSUQ7ujVxvNAlfP41PFkXGVzsRe5xDtrKHP-taBBNNAQhFFZ_S1YjBUuRn3CCsYnjKXkclyUzruIBnRXFBpdn-j",
+      "notes": "Fast-absorbing body cream infused with caffeine-rich guarana extract, cupuacu butter, acai oil, and coconut oil with pistachio and salted caramel scent. Code SOL20 saves 20% ($38.40 from $48.00) with 2-day shipping."
+    }
+  ],
+  "deliveries": [
+    {
+      "order_id": "ORD-8492",
+      "status": "OUT FOR DELIVERY",
+      "status_tone": "success",
+      "title": "Rare Beauty Soft Pinch",
+      "eta": "Today, 14:15–16:00 · DHL Express",
+      "step": 4,
+      "total_steps": 4,
+      "logs": [
+        "11:42 · Loaded onto van #44 (Downtown)",
+        "06:15 · Arrived at local depot"
+      ]
+    },
+    {
+      "order_id": "ORD-8410",
+      "status": "IN TRANSIT",
+      "status_tone": "warning",
+      "title": "Aesop Resurrection Balm",
+      "eta": "Thu, Dec 17 · Newark Hub (UPS)",
+      "step": 3,
+      "total_steps": 4,
+      "logs": [
+        "03:18 · Departed Newark Sort Facility",
+        "Dec 14 · Dispatched from Aesop Warehouse"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy-partner-houses",
+      "title": "Sélectif Partner Houses & Indexing",
+      "category": "platform",
+      "content": "Sélectif indexes 142 verified prestige, indie, and derm-grade cosmetic brands daily. Featured seasonal code HOLIDAY25 provides 25% off orders over $100 across 18 participating houses."
+    },
+    {
+      "id": "policy-verification",
+      "title": "Offer Verification & Code Testing",
+      "category": "platform",
+      "content": "All listed promo codes (including GLOW20, PINCHGIFT, BALM90, DERM15, FENTY15, CTBUN25, SUMMERDUO, and SOL20) are tested automatically every 60 minutes against live retailer carts to ensure active eligibility."
+    },
+    {
+      "id": "policy-telemetry",
+      "title": "Carrier Telemetry & Live Delivery Tracking",
+      "category": "logistics",
+      "content": "Sélectif maintains direct milestone synchronization with DHL Express, UPS, and FedEx local couriers. Active shipments display a 4-step milestone bar and timestamped courier log."
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sélectif — AI Brand Register, Citations &amp; Custom Data</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#111111',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#F1F1F1',
+            'on-primary-container': '#111111',
+            'secondary': '#555555',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#EAEAEA',
+            'on-secondary-container': '#111111',
+            'accent': '#0055FF',
+            'on-accent': '#FFFFFF',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+            'surface': '#FFFFFF',
+            'surface-container-low': '#F7F7F7',
+            'surface-container': '#F1F1F1',
+            'surface-container-high': '#E8E8E8',
+            'on-surface': '#111111',
+            'on-surface-variant': '#555555',
+            'outline': '#737373',
+            'outline-variant': '#E2E2E2',
+          },
+          borderRadius: {
+            'none': '0px', 'sm': '0px', 'DEFAULT': '0px', 'md': '0px', 'lg': '0px', 'full': '0px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"IBM Plex Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+            'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.04em', fontWeight: '400' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .citation-highlight { border-color: #0055FF !important; background-color: #F7F7F7 !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="top" class="min-h-screen flex flex-col max-w-[1440px] mx-auto border-x border-outline-variant bg-surface">
+
+    <!-- 5-Cell Top Navigation Bar -->
+    <header class="grid grid-cols-12 border-b border-outline-variant bg-surface sticky top-0 z-30">
+      <div class="col-span-12 lg:col-span-3 px-gutter-lg py-gutter-md border-b lg:border-b-0 lg:border-r border-outline-variant flex items-center justify-between">
+        <a href="#top" class="font-headline text-headline-sm text-on-surface tracking-tight">SÉLECTIF</a>
+        <span id="header-vector-badge" class="font-label text-label-sm text-on-surface-variant tabular-nums">08 OFFERS</span>
+      </div>
+
+      <nav aria-label="Primary" class="col-span-12 lg:col-span-6 grid grid-cols-3 border-b lg:border-b-0 lg:border-r border-outline-variant">
+        <button type="button" data-view-tab="discover" class="view-tab-btn px-gutter-md py-gutter-md border-r border-outline-variant bg-surface-container-low flex items-center justify-between font-body text-label-lg text-on-surface text-left transition-colors duration-100">
+          <span>Discover</span>
+          <span class="tab-status font-label text-label-sm text-accent">ACTIVE</span>
+        </button>
+        <button type="button" data-view-tab="assistant" class="view-tab-btn px-gutter-md py-gutter-md border-r border-outline-variant flex items-center justify-between font-body text-body-md text-on-surface-variant hover:bg-surface-container-low text-left transition-colors duration-100">
+          <span>AI Assistant</span>
+          <span class="tab-status font-label text-label-sm text-on-surface-variant">CITATIONS</span>
+        </button>
+        <button type="button" data-view-tab="mydata" class="view-tab-btn px-gutter-md py-gutter-md flex items-center justify-between font-body text-body-md text-on-surface-variant hover:bg-surface-container-low text-left transition-colors duration-100">
+          <span class="flex items-center gap-gutter-xs">
+            <span class="inline-block w-2 h-2 bg-success rounded-none"></span>
+            <span>My Data</span>
+          </span>
+          <span id="header-sources-count" class="tab-status inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xs py-gutter-xs font-label text-label-sm tabular-nums">--</span>
+        </button>
+      </nav>
+
+      <div class="col-span-12 lg:col-span-3 flex items-center">
+        <label class="relative flex items-center w-full h-full bg-surface">
+          <span class="sr-only">Search catalog or press Enter to ask AI</span>
+          <span aria-hidden="true" class="pl-gutter-md text-on-surface-variant flex items-center">
+            <span class="material-symbols-outlined text-headline-sm">search</span>
+          </span>
+          <input id="search-input" type="search" placeholder="Search offers or ask AI (Enter)..." class="w-full bg-transparent border-0 rounded-none px-gutter-sm py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        </label>
+      </div>
+    </header>
+
+    <!-- ===================== VIEW 1: DISCOVER ===================== -->
+    <div id="view-discover" class="flex-1 flex flex-col">
+
+      <!-- Hero Banner -->
+      <section class="grid grid-cols-12 border-b border-outline-variant bg-surface-container-low">
+        <div class="col-span-12 lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">INDEX 2026 · MULTI-BRAND COSMETIC REGISTER</span>
+            <span id="hero-live-count" class="font-label text-label-sm text-accent tabular-nums">08 LIVE OFFERS</span>
+          </div>
+          <div class="max-w-prose">
+            <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Every cosmetic house, active offer, and live delivery in one register.</h1>
+            <p class="font-body text-body-lg text-on-surface-variant">Compare verified promo codes, ask our AI assistant with source-backed citations, and add your own catalogs, PDFs, or notes.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span class="font-label text-label-md text-on-surface tabular-nums">FEATURED CODE: HOLIDAY25</span>
+            <span class="font-body text-body-md text-on-surface-variant">25% off orders over $100 across 18 participating houses</span>
+            <div class="ml-auto flex items-center gap-gutter-sm">
+              <button id="copy-hero-code" type="button" data-code="HOLIDAY25" class="inline-flex items-center justify-center bg-surface text-on-surface px-gutter-md py-gutter-xs border border-outline-variant font-label text-label-md hover:bg-surface-container-low hover:border-primary transition-colors duration-100">
+                <span>COPY HOLIDAY25</span>
+              </button>
+              <button id="hero-ask-ai-btn" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-xs border border-primary font-label text-label-md hover:bg-secondary transition-colors duration-100">
+                <span>ASK AI + CITATIONS</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-5 bg-surface-container-low flex items-center justify-center overflow-hidden min-h-[240px]">
+          <img id="hero-banner-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDr3VnqCILU0E_XVPQyNzHimeprXjDcknINyRpU52wMNFt7ehL0PQWyIL_dNEHpKD7NDulBQxf3e0XGnSPqIaLhgf6SjLu6owNrVj5qu3Pw1sGrrJiin1_zi_P6C2K0m5AwNHnKiW4yGfWYZPJr1acAKFXKS9yMl5bneuYDuXR1kVxhTWMsLCkShcBT250ORpAZpHHwEUVJ7swl4cOoG_kYK--AtGxLkI6MHgkyLZZS3m7DhyKJZwrOV-slyn7HzU-LZgk" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22300%22 viewBox=%220 0 600 300%22%3E%3Crect width=%22600%22 height=%22300%22 fill=%22%23F7F7F7%22/%3E%3Crect x=%2260%22 y=%2256%22 width=%22110%22 height=%22188%22 fill=%22%23FFFFFF%22 stroke=%22%23E2E2E2%22 stroke-width=%222%22/%3E%3Crect x=%22195%22 y=%2286%22 width=%2295%22 height=%22158%22 fill=%22%23FFFFFF%22 stroke=%22%23E2E2E2%22 stroke-width=%222%22/%3E%3Crect x=%22315%22 y=%2268%22 width=%22105%22 height=%22176%22 fill=%22%23FFFFFF%22 stroke=%22%23E2E2E2%22 stroke-width=%222%22/%3E%3Crect x=%22445%22 y=%2296%22 width=%2295%22 height=%22148%22 fill=%22%23FFFFFF%22 stroke=%22%23E2E2E2%22 stroke-width=%222%22/%3E%3Ctext x=%22115%22 y=%22155%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%23555555%22%3ESERUM%3C/text%3E%3Ctext x=%22242%22 y=%22170%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%23555555%22%3EBALM%3C/text%3E%3Ctext x=%22367%22 y=%22160%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%23555555%22%3ECLEANSE%3C/text%3E%3Ctext x=%22492%22 y=%22175%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%23555555%22%3EPOWDER%3C/text%3E%3C/svg%3E';" alt="Curated row of cosmetic serum bottles, balm tubes, and compacts on studio grey" class="w-full h-full object-cover max-h-[300px]">
+        </div>
+      </section>
+
+      <!-- Quick Inline AI Ask Strip -->
+      <section class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center gap-gutter-md">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">ASK AI</span>
+        <form id="quick-ask-form" class="flex-1 flex items-center gap-gutter-sm min-w-[260px]">
+          <input id="quick-ask-input" type="text" placeholder="Ask about promo codes, ingredients, shipping, or your uploaded documents..." class="flex-1 bg-surface border border-outline-variant rounded-none px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <button type="submit" class="bg-primary text-on-primary px-gutter-md py-gutter-xs border border-primary font-label text-label-md hover:bg-secondary transition-colors duration-100">
+            ASK WITH CITATIONS
+          </button>
+        </form>
+        <button id="goto-upload-btn" type="button" class="font-label text-label-sm text-accent hover:underline">
+          + ADD MY OWN DATA
+        </button>
+      </section>
+
+      <!-- Section Header -->
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Verified Brand Offers</h2>
+          <span id="visible-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">SHOWING 08 OF 08</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-variant">CLICK ANY CODE TO COPY</span>
+          <button id="reset-filters-top" type="button" class="font-label text-label-sm text-accent hover:underline hidden">RESET FILTERS</button>
+        </div>
+      </div>
+
+      <!-- 3:1 Lower Split -->
+      <main class="grid grid-cols-12 flex-1">
+        <!-- Left 74% -->
+        <div id="offers-grid" class="col-span-12 lg:col-span-9 border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col">
+          <div id="product-register" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border-b border-outline-variant"></div>
+
+          <div id="empty-state" hidden class="p-gutter-xl border-b border-outline-variant bg-surface-container-low text-center">
+            <p class="font-label text-label-md text-on-surface-variant">NO BRAND OFFERS MATCH YOUR CURRENT FILTERS.</p>
+          </div>
+
+          <!-- Brand Offer & Courier Speed Ledger -->
+          <section id="brand-ledger" class="flex flex-col">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Brand Offer &amp; Courier Speed Ledger</h2>
+              <span class="font-label text-label-sm text-on-surface-variant">VERIFIED REGISTER</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface">
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant">BRAND HOUSE</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">ACTIVE OFFER</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">PROMO CODE</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">DELIVERY WINDOW</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant text-right">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 26% Sidebar -->
+        <aside id="delivery-rail" class="col-span-12 lg:col-span-3 flex flex-col justify-between bg-surface">
+          <div class="flex flex-col">
+            <!-- Filter Register -->
+            <section class="p-gutter-lg border-b border-outline-variant">
+              <div class="flex items-center justify-between mb-gutter-md">
+                <h2 class="font-label text-label-md text-on-surface">FILTER REGISTER</h2>
+                <button id="clear-filters" type="button" class="font-label text-label-sm text-accent hover:underline">CLEAR</button>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant mb-gutter-xs">CATEGORY</p>
+                  <div id="filter-categories" class="flex flex-col gap-gutter-xs">
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="skincare" class="filter-checkbox filter-cat rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">Skincare</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="color" class="filter-checkbox filter-cat rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">Color Cosmetics</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="body" class="filter-checkbox filter-cat rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">Body &amp; Hand</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline-variant">
+                  <p class="font-label text-label-sm text-on-surface-variant mb-gutter-xs">OFFER TYPE</p>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="discount" class="filter-checkbox filter-offer rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">% Promo Code</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="gift" class="filter-checkbox filter-offer rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">Free Gift w/ Purchase</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="bundle" class="filter-checkbox filter-offer rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">Value Bundle</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline-variant">
+                  <p class="font-label text-label-sm text-on-surface-variant mb-gutter-xs">DELIVERY SPEED</p>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="sameday" class="filter-checkbox filter-speed rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">Same-Day Courier</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm cursor-pointer">
+                      <input type="checkbox" value="2day" class="filter-checkbox filter-speed rounded-none border-outline text-primary focus:ring-0">
+                      <span class="font-body text-body-md text-on-surface">2-Day Express</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Live Delivery Status Sidebar -->
+            <section class="p-gutter-lg flex flex-col gap-gutter-md bg-surface-container-low border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <h2 class="font-label text-label-md text-on-surface">LIVE DELIVERIES</h2>
+                <span id="deliveries-count" class="font-label text-label-sm text-success tabular-nums">02 ACTIVE</span>
+              </div>
+              <div id="deliveries-container" class="flex flex-col gap-gutter-md"></div>
+            </section>
+          </div>
+
+          <div class="p-gutter-lg bg-surface">
+            <button id="track-all-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-md border border-primary font-body text-label-lg hover:bg-secondary transition-colors duration-100">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">local_shipping</span>
+              <span>Expand All Courier Logs</span>
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- ===================== VIEW 2: AI ASSISTANT (RAG + CITATIONS) ===================== -->
+    <div id="view-assistant" hidden class="flex-1 flex flex-col">
+      <!-- Top Bar -->
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-sm text-on-surface">Sélectif AI Assistant</h1>
+          <span class="font-label text-label-sm text-accent">VERIFIABLE SOURCE CITATIONS</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span id="rag-stats-label" class="font-label text-label-sm text-on-surface-variant tabular-nums">KNOWLEDGE BASE READY</span>
+          <button type="button" id="toggle-ai-settings" class="font-label text-label-sm text-accent hover:underline">AI ENGINE SETTINGS</button>
+        </div>
+      </div>
+
+      <!-- Collapsible AI Engine Config -->
+      <section id="ai-settings-panel" hidden class="p-gutter-lg border-b border-outline-variant bg-surface-container-low">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+          <div>
+            <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">SYNTHESIS ENGINE</label>
+            <select id="rag-provider" class="w-full bg-surface border border-outline-variant rounded-none pl-gutter-sm pr-8 py-gutter-xs font-body text-body-md">
+              <option value="local">Local Grounded (No API Key)</option>
+              <option value="gemini">Google Gemini API</option>
+              <option value="openai">OpenAI / Compatible API</option>
+              <option value="ollama">Local Ollama</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">MODEL NAME (OPTIONAL)</label>
+            <input id="rag-model" type="text" placeholder="e.g. gemini-2.5-flash / gpt-4o-mini / llama3.2" class="w-full bg-surface border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">API KEY (STORED IN BROWSER ONLY)</label>
+            <input id="rag-api-key" type="password" placeholder="Optional for Gemini / OpenAI" class="w-full bg-surface border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">BASE URL (OLLAMA / CUSTOM)</label>
+            <input id="rag-base-url" type="text" placeholder="http://localhost:11434" class="w-full bg-surface border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3:1 Split: Left Q&A Thread | Right Verified Citations Rail -->
+      <div class="grid grid-cols-12 flex-1">
+        <!-- Left 74%: Query Form & Grounded Answer -->
+        <section class="col-span-12 lg:col-span-8 border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col">
+          <form id="rag-query-form" class="p-gutter-lg border-b border-outline-variant bg-surface flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <label class="font-label text-label-sm text-on-surface-variant">SCOPE:</label>
+                <select id="rag-source-filter" class="bg-surface border border-outline-variant rounded-none pl-gutter-sm pr-8 py-gutter-xs font-label text-label-sm">
+                  <option value="all">ALL INDEXED DATA</option>
+                  <option value="custom">MY UPLOADED DOCS &amp; NOTES</option>
+                  <option value="catalog">CATALOG OFFERS</option>
+                  <option value="delivery">LIVE DELIVERIES</option>
+                  <option value="policy">POLICIES</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <label class="font-label text-label-sm text-on-surface-variant">TOP-K CITATIONS:</label>
+                <select id="rag-topk" class="bg-surface border border-outline-variant rounded-none pl-gutter-sm pr-8 py-gutter-xs font-label text-label-sm">
+                  <option value="3">3 SOURCES</option>
+                  <option value="5" selected>5 SOURCES</option>
+                  <option value="8">8 SOURCES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex gap-gutter-sm">
+              <input id="rag-question-input" type="text" required placeholder="Ask anything across the catalog, deliveries, or your uploaded documents..." class="flex-1 bg-surface-container-low border border-outline-variant rounded-none px-gutter-md py-gutter-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+              <button id="rag-submit-btn" type="submit" class="bg-primary text-on-primary px-gutter-lg py-gutter-md border border-primary font-label text-label-md hover:bg-secondary transition-colors duration-100 whitespace-nowrap">
+                ASK AI
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant mr-gutter-xs">TRY:</span>
+              <button type="button" class="sample-q-btn px-gutter-sm py-gutter-xs border border-outline-variant bg-surface-container-low font-label text-label-sm hover:border-primary">Which products have same-day delivery and what are their promo codes?</button>
+              <button type="button" class="sample-q-btn px-gutter-sm py-gutter-xs border border-outline-variant bg-surface-container-low font-label text-label-sm hover:border-primary">What is the status of order ORD-8492?</button>
+              <button type="button" class="sample-q-btn px-gutter-sm py-gutter-xs border border-outline-variant bg-surface-container-low font-label text-label-sm hover:border-primary">Compare Glossier Futuredew and La Roche-Posay cleanser</button>
+            </div>
+          </form>
+
+          <!-- Answer History Stream -->
+          <div id="rag-results-stream" class="p-gutter-lg flex flex-col gap-gutter-lg flex-1 bg-surface-container-low">
+            <div class="p-gutter-lg border border-outline-variant bg-surface">
+              <p class="font-label text-label-sm text-on-surface-variant mb-gutter-xs">READY · SOURCE-GROUNDED AI</p>
+              <p class="font-body text-body-md text-on-surface-variant">Submit a question above to search your indexed catalog and uploaded documents. Every response cites exact source numbers like <span class="font-label text-accent">[1]</span> and displays the verbatim text and match score on the right for verification.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right 26%: Verified Citations Panel -->
+        <aside class="col-span-12 lg:col-span-4 bg-surface flex flex-col">
+          <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+            <div>
+              <h2 class="font-label text-label-md text-on-surface">VERIFIED CITATIONS</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Exact source excerpts &amp; trust scores</p>
+            </div>
+            <span id="citation-confidence-badge" class="font-label text-label-sm px-gutter-xs py-gutter-xs border border-outline-variant bg-surface">AWAITING QUERY</span>
+          </div>
+          <div id="citations-list" class="p-gutter-lg flex flex-col gap-gutter-md flex-1 overflow-y-auto">
+            <div class="p-gutter-md border border-outline-variant bg-surface-container-low">
+              <p class="font-label text-label-sm text-on-surface-variant">NO ACTIVE CITATIONS YET</p>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Run a query to inspect exact retrieved excerpts, chunk indices, and cosine similarity trust scores.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===================== VIEW 3: MY DATA & CHROMADB STUDIO ===================== -->
+    <div id="view-mydata" hidden class="flex-1 flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-sm text-on-surface">My Data &amp; Knowledge Base</h1>
+          <span class="font-label text-label-sm text-success">SAVED LOCALLY</span>
+        </div>
+        <button id="reseed-btn" type="button" class="px-gutter-md py-gutter-xs border border-outline-variant bg-surface font-label text-label-sm hover:border-primary">
+          RE-INDEX DEFAULT CATALOG
+        </button>
+      </div>
+
+      <div class="grid grid-cols-12 flex-1">
+        <!-- Left 74%: Ingest Forms + Indexed Sources Table -->
+        <section class="col-span-12 lg:col-span-8 border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-3 border-b border-outline-variant bg-surface">
+            <button type="button" data-ingest-tab="file" class="ingest-tab-btn px-gutter-md py-gutter-md border-r border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface text-left">
+              01 · UPLOAD FILE (.PDF / .CSV / .TXT / .MD / .JSON)
+            </button>
+            <button type="button" data-ingest-tab="text" class="ingest-tab-btn px-gutter-md py-gutter-md border-r border-outline-variant font-label text-label-md text-on-surface-variant hover:bg-surface-container-low text-left">
+              02 · PASTE TEXT / CUSTOM NOTES
+            </button>
+            <button type="button" data-ingest-tab="catalog" class="ingest-tab-btn px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant hover:bg-surface-container-low text-left">
+              03 · ADD BRAND OFFER TO CATALOG
+            </button>
+          </div>
+
+          <!-- Feedback Banner -->
+          <div id="ingest-feedback" hidden class="px-gutter-lg py-gutter-md border-b border-outline-variant font-label text-label-md"></div>
+
+          <!-- Form 1: File Upload -->
+          <form id="ingest-file-form" class="p-gutter-lg border-b border-outline-variant bg-surface flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">DOCUMENT TITLE (OPTIONAL)</label>
+                <input id="file-title-input" type="text" placeholder="Defaults to uploaded filename" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">CATEGORY TAG</label>
+                <input id="file-category-input" type="text" value="custom" placeholder="e.g. skincare, ingredients, policy, research" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md">
+              </div>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">SELECT FILE TO ADD TO KNOWLEDGE BASE</label>
+              <input id="file-upload-input" type="file" accept=".txt,.md,.csv,.json,.pdf" required class="w-full bg-surface-container-low border border-outline-variant rounded-none p-gutter-md font-label text-label-sm">
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">MAX 15 MB · AUTO-CHUNKED FOR CITATIONS</span>
+              <button type="submit" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm border border-primary font-label text-label-md hover:bg-secondary">
+                UPLOAD &amp; SAVE
+              </button>
+            </div>
+          </form>
+
+          <!-- Form 2: Paste Text -->
+          <form id="ingest-text-form" hidden class="p-gutter-lg border-b border-outline-variant bg-surface flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">SOURCE TITLE *</label>
+                <input id="text-title-input" type="text" required placeholder="e.g. Summer Skincare Routine &amp; Return Policy" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">CATEGORY TAG</label>
+                <input id="text-category-input" type="text" value="custom" placeholder="e.g. custom, ingredients, faq" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md">
+              </div>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">PASTE CONTENT *</label>
+              <textarea id="text-body-input" rows="6" required placeholder="Paste product sheets, formulation notes, internal FAQs, promo rules, or research notes here..." class="w-full bg-surface-container-low border border-outline-variant rounded-none p-gutter-md font-body text-body-md"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm border border-primary font-label text-label-md hover:bg-secondary">
+                SAVE NOTES
+              </button>
+            </div>
+          </form>
+
+          <!-- Form 3: Add Structured Brand Offer -->
+          <form id="ingest-catalog-form" hidden class="p-gutter-lg border-b border-outline-variant bg-surface flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">BRAND HOUSE *</label>
+                <input id="cat-brand" type="text" required placeholder="e.g. Rhode" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">PRODUCT NAME *</label>
+                <input id="cat-name" type="text" required placeholder="e.g. Peptide Glazing Fluid" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">CATEGORY</label>
+                <select id="cat-category" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+                  <option value="skincare">Skincare</option>
+                  <option value="color">Color Cosmetics</option>
+                  <option value="body">Body &amp; Hand</option>
+                  <option value="fragrance">Fragrance</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">OFFER TYPE</label>
+                <select id="cat-offer-type" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+                  <option value="discount">% Promo Code</option>
+                  <option value="gift">Free Gift</option>
+                  <option value="bundle">Value Bundle</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">BADGE LABEL</label>
+                <input id="cat-badge" type="text" value="-15% CODE" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-label text-label-sm">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">PROMO CODE *</label>
+                <input id="cat-code" type="text" required value="RHODE15" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">DELIVERY SPEED</label>
+                <select id="cat-speed" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+                  <option value="2day">2-Day Express</option>
+                  <option value="sameday">Same-Day Courier</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">SALE PRICE (USD) *</label>
+                <input id="cat-price" type="number" step="0.01" min="0.01" required placeholder="29.00" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-label text-label-md">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">ORIGINAL PRICE (OPTIONAL)</label>
+                <input id="cat-orig-price" type="number" step="0.01" min="0" placeholder="34.00" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-label text-label-md">
+              </div>
+              <div>
+                <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">OFFER SUMMARY</label>
+                <input id="cat-summary" type="text" value="15% off first order" class="w-full bg-surface-container-low border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md">
+              </div>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-variant mb-gutter-xs">PRODUCT DETAILS / INGREDIENTS / TERMS *</label>
+              <textarea id="cat-notes" rows="3" required placeholder="Key ingredients, offer eligibility, courier terms..." class="w-full bg-surface-container-low border border-outline-variant rounded-none p-gutter-sm font-body text-body-md"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm border border-primary font-label text-label-md hover:bg-secondary">
+                ADD TO CATALOG &amp; AI
+              </button>
+            </div>
+          </form>
+
+          <!-- Indexed Sources Table -->
+          <div class="flex flex-col flex-1">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Saved Knowledge Sources</h2>
+              <span id="sources-table-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">0 SOURCES</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface">
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">SOURCE NAME</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-variant">TYPE</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-variant">CATEGORY</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-variant">CHUNKS</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant text-right">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="sources-tbody" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right 26%: Knowledge Summary + Source Inspector -->
+        <aside class="col-span-12 lg:col-span-4 bg-surface flex flex-col">
+          <div class="p-gutter-lg border-b border-outline-variant bg-surface-container-low">
+            <h2 class="font-label text-label-md text-on-surface mb-gutter-md">KNOWLEDGE SUMMARY</h2>
+            <dl id="chroma-telemetry" class="flex flex-col gap-gutter-sm font-label text-label-sm">
+              <div class="flex justify-between border-b border-outline-variant pb-gutter-xs">
+                <dt class="text-on-surface-variant">STORAGE</dt>
+                <dd id="stat-collection" class="text-on-surface">Local Vector Index</dd>
+              </div>
+              <div class="flex justify-between border-b border-outline-variant pb-gutter-xs">
+                <dt class="text-on-surface-variant">INDEXED CHUNKS</dt>
+                <dd id="stat-vectors" class="text-on-surface tabular-nums">--</dd>
+              </div>
+              <div class="flex justify-between border-b border-outline-variant pb-gutter-xs">
+                <dt class="text-on-surface-variant">TOTAL SOURCES</dt>
+                <dd id="stat-sources" class="text-on-surface tabular-nums">--</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-on-surface-variant">MY CUSTOM DOCS</dt>
+                <dd id="stat-custom" class="text-success tabular-nums">--</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface">SOURCE EXCERPTS</h2>
+              <span id="inspector-source-label" class="font-label text-label-sm text-on-surface-variant">SELECT A SOURCE</span>
+            </div>
+            <div id="chunk-inspector-body" class="flex flex-col gap-gutter-sm overflow-y-auto">
+              <div class="p-gutter-md border border-outline-variant bg-surface-container-low">
+                <p class="font-body text-body-md text-on-surface-variant">Click <strong>Inspect</strong> on any source row in the table to view its stored excerpts.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 3-Column Ruled Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+        <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">PARTNER HOUSES</span>
+          <p class="font-body text-body-md text-on-surface">Verified prestige, indie, and derm-grade cosmetic brands alongside your custom documents.</p>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">CITATION TRUST LEDGER</span>
+          <p class="font-body text-body-md text-on-surface">Every AI claim links directly to numbered source excerpts and match percentages.</p>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">MULTI-FORMAT INGESTION</span>
+          <p class="font-body text-body-md text-on-surface">Upload PDF, CSV, JSON, Markdown, or plain text, paste notes, or add new cosmetic offers live.</p>
+        </div>
+      </div>
+      <div class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low flex items-center justify-between">
+        <span class="font-label text-label-sm text-on-surface-variant">SÉLECTIF ARCHIVAL REGISTER · 2026</span>
+        <span class="font-label text-label-sm text-on-surface-variant">ALL PRICES IN USD</span>
+      </div>
+    </footer>
+
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
