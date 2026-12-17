@@ -30,6 +30,13 @@ uvicorn backend.app:app --reload --port 8000
 
 Then open `http://localhost:8000` in your browser.
 
+## Cloud Deployment (Public Server)
+
+The repo includes [Dockerfile](Dockerfile) and [render.yaml](render.yaml) ready for cloud hosting:
+
+- **Render (Blueprint / Docker)**: Create a new Blueprint or Web Service connected to `https://github.com/meenaxiparvatekar-cmd/meenaIITMandi` — Render automatically detects `render.yaml` / `Dockerfile` and exposes `/api/health`.
+- **Railway / Fly.io / Any Docker Host**: Deploy directly from the `Dockerfile` (listens on `0.0.0.0:$PORT`, defaults to `8000`, with the ChromaDB `all-MiniLM-L6-v2` ONNX model pre-warmed during image build).
+
 ## Installing From Scratch
 
 ```powershell

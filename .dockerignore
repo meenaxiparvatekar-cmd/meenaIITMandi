@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.py[cod]
+chroma_db/
+data/uploads/
+data/custom_catalog.json
+tests/
+.env
+.env.local
