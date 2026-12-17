@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from backend.chunker import extract_text_from_bytes
 from backend.config import ALLOWED_EXTENSIONS, MAX_UPLOAD_BYTES, STATIC_DIR
+from backend.mcp_server import create_mcp_router
 from backend.rag import run_rag_query
 from backend.vector_store import VectorStore
 
@@ -45,6 +46,7 @@ app = FastAPI(
 if not STATIC_DIR.exists():
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.include_router(create_mcp_router(get_store))
 
 
 class RagQueryRequest(BaseModel):

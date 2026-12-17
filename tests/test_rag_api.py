@@ -101,6 +101,55 @@ class TestSelectifRagApi(unittest.TestCase):
         finally:
             self.client.delete(f"/api/sources/{sid}")
 
+    def test_mcp_streamable_http_tools(self) -> None:
+        init_resp = self.client.post(
+            "/mcp",
+            json={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        self.assertEqual(init_resp.status_code, 200)
+        self.assertEqual(
+            init_resp.json()["result"]["serverInfo"]["name"], "selectif-rag-mcp"
+        )
+
+        list_resp = self.client.post(
+            "/mcp",
+            json={"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+        )
+        self.assertEqual(list_resp.status_code, 200)
+        tool_names = [t["name"] for t in list_resp.json()["result"]["tools"]]
+        self.assertIn("search", tool_names)
+        self.assertIn("fetch", tool_names)
+        self.assertIn("query_rag_with_citations", tool_names)
+
+        search_resp = self.client.post(
+            "/mcp",
+            json={
+                "jsonrpc": "2.0",
+                "id": 3,
+                "method": "tools/call",
+                "params": {"name": "search", "arguments": {"query": "Glossier GLOW20"}},
+            },
+        )
+        self.assertEqual(search_resp.status_code, 200)
+        import json as _json
+
+        payload = _json.loads(search_resp.json()["result"]["content"][0]["text"])
+        self.assertGreaterEqual(len(payload["results"]), 1)
+        first_id = payload["results"][0]["id"]
+
+        fetch_resp = self.client.post(
+            "/mcp",
+            json={
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {"name": "fetch", "arguments": {"id": first_id}},
+            },
+        )
+        self.assertEqual(fetch_resp.status_code, 200)
+        fetched = _json.loads(fetch_resp.json()["result"]["content"][0]["text"])
+        self.assertIn("text", fetched)
+
 
 if __name__ == "__main__":
     unittest.main()
