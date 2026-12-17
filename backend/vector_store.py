@@ -29,7 +29,7 @@ class VectorStore:
 
     def __init__(self) -> None:
         CHROMA_DIR.mkdir(parents=True, exist_ok=True)
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        CUSTOM_CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
         self.client = chromadb.PersistentClient(path=str(CHROMA_DIR))
         self.collection = self.client.get_or_create_collection(
             name=COLLECTION_NAME,
@@ -54,7 +54,7 @@ class VectorStore:
             return []
 
     def save_custom_products(self, items: list[dict[str, Any]]) -> None:
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        CUSTOM_CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
         with open(CUSTOM_CATALOG_PATH, "w", encoding="utf-8") as f:
             json.dump(items, f, indent=2)
 

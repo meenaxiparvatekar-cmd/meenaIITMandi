@@ -23,16 +23,16 @@ store: VectorStore | None = None
 
 
 def get_store() -> VectorStore:
+    global store
     if store is None:
-        raise HTTPException(status_code=503, detail="Vector store is not initialized.")
+        store = VectorStore()
+        store.seed_if_empty()
     return store
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global store
-    store = VectorStore()
-    store.seed_if_empty()
+    get_store()
     yield
 
 
@@ -42,7 +42,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-STATIC_DIR.mkdir(parents=True, exist_ok=True)
+if not STATIC_DIR.exists():
+    STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
@@ -149,7 +150,8 @@ async def ingest_file(
 
     raw = await file.read()
     if len(raw) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=400, detail="File exceeds 15 MB limit.")
+        max_mb = MAX_UPLOAD_BYTES // (1024 * 1024)
+        raise HTTPException(status_code=400, detail=f"File exceeds {max_mb} MB limit.")
     if not raw:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
