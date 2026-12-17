@@ -594,6 +594,24 @@
       btn.addEventListener('click', () => switchIngestTab(btn.dataset.ingestTab));
     });
 
+    const mcpUrlEl = document.getElementById('mcp-endpoint-url');
+    const copyMcpBtn = document.getElementById('copy-mcp-url-btn');
+    if (mcpUrlEl) {
+      mcpUrlEl.textContent = `${window.location.origin}/mcp`;
+    }
+    if (copyMcpBtn && mcpUrlEl) {
+      copyMcpBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mcpUrlEl.textContent).catch(() => {});
+        }
+        const span = copyMcpBtn.querySelector('span');
+        if (!span) return;
+        const orig = span.textContent;
+        span.textContent = 'COPIED ✓';
+        setTimeout(() => { span.textContent = orig; }, 1400);
+      });
+    }
+
     // Upload file form
     document.getElementById('ingest-file-form').addEventListener('submit', async e => {
       e.preventDefault();

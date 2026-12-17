@@ -412,6 +412,20 @@
         </button>
       </div>
 
+      <!-- ChatGPT & External MCP Connector Bar -->
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-accent">CHATGPT MCP CONNECTOR · STREAMABLE HTTP</span>
+          <span class="font-body text-body-md text-on-surface-variant">Tools: <code class="font-label text-label-sm text-on-surface">search</code>, <code class="font-label text-label-sm text-on-surface">fetch</code>, <code class="font-label text-label-sm text-on-surface">query_rag_with_citations</code>, <code class="font-label text-label-sm text-on-surface">add_custom_knowledge</code>, <code class="font-label text-label-sm text-on-surface">list_knowledge_sources</code></span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <code id="mcp-endpoint-url" class="px-gutter-md py-gutter-xs border border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface">https://selectif-ai-rag.vercel.app/mcp</code>
+          <button id="copy-mcp-url-btn" type="button" class="px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-sm hover:bg-secondary">
+            <span>COPY MCP URL</span>
+          </button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-12 flex-1">
         <!-- Left 74%: Ingest Forms + Indexed Sources Table -->
         <section class="col-span-12 lg:col-span-8 border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col">
