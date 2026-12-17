@@ -6,9 +6,11 @@ from pathlib import Path
 IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
 
 if IS_VERCEL:
-    # Ensure ChromaDB ONNX model cache writes to writable /tmp on serverless
-    os.environ.setdefault("HOME", "/tmp")
-    os.environ.setdefault("XDG_CACHE_HOME", "/tmp/.cache")
+    # Only redirect HOME to /tmp if no prebuilt ONNX cache exists in HOME (e.g. non-container runtime)
+    _home_cache = Path.home() / ".cache" / "chroma" / "onnx_models" / "all-MiniLM-L6-v2"
+    if not _home_cache.exists():
+        os.environ.setdefault("HOME", "/tmp")
+        os.environ.setdefault("XDG_CACHE_HOME", "/tmp/.cache")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"

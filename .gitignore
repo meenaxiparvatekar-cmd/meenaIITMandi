@@ -16,3 +16,10 @@ data/custom_catalog.json
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Vercel local link metadata
+.vercel/
+
+
+.vercel
+.env*
